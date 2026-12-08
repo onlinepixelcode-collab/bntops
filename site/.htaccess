@@ -1,0 +1,25 @@
+ErrorDocument 404 /bntops/404.html
+<IfModule mod_alias.c>
+Redirect 301 /bntops/price-list/ /bntops/loadouts/
+Redirect 301 /bntops/prices/ /bntops/loadouts/
+Redirect 301 /bntops/games/ /bntops/activities/
+Redirect 301 /bntops/summer-specials/ /bntops/deals/
+Redirect 301 /bntops/specials/ /bntops/deals/
+Redirect 301 /bntops/venues/ /bntops/contact/
+Redirect 301 /bntops/parties/ /bntops/fun-days/
+Redirect 301 /bntops/young-guns/ /bntops/games/young-guns/
+Redirect 301 /bntops/pew-pew/ /bntops/games/pew-pew/
+Redirect 301 /bntops/cqb/ /bntops/games/cqb/
+Redirect 301 /bntops/green-light-red-light/ /bntops/games/green-light-red-light/
+Redirect 301 /bntops/trigger-happy/ /bntops/games/trigger-happy/
+Redirect 301 /bntops/boksburg/ /bntops/bases/boksburg/
+Redirect 301 /bntops/ops-games/ /bntops/games/
+Redirect 301 /bntops/product/bnt-ops-game/ /bntops/book/
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType text/css "access plus 1 week"
+ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
