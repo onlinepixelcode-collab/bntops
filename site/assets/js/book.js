@@ -50,7 +50,8 @@
   f.addEventListener('submit', e => {
     e.preventDefault();
     const { b, rows } = summary(); if (!b) return go(0);
-    const txt = `Hi B&T OPS ${b.name}, I'd like to book.\n` + rows.slice(1).map(([k, v]) => `${k}: ${v}`).join('\n');
+    const txt = `Hi B&T OPS ${b.name}, I'd like to book.\n` + rows.slice(1).map(([k, v]) => `${k}: ${v}`).join('\n')
+      + ((D.wear || []).length ? `\n\nWhat to wear (noted):\n` + D.wear.filter(w => !/^Gear/i.test(w[0])).map(w => `- ${w[0]}`).join('\n') : '');
     window.open(`https://wa.me/${b.whatsapp}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
   });
   // prefill from ?op=… (links from activity and deal buttons)
