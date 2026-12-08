@@ -2023,3 +2023,16 @@ html.reduced .rv__row{overflow-x:auto}
 .calc__out .btn{margin-top:auto;align-self:flex-start;background:#0B0B0A;color:var(--accent)}
 .calc__out .btn:hover{box-shadow:4px 4px 0 #FFF8F0}
 @media (max-width:860px){.calc{grid-template-columns:1fr}}
+
+/* loader: visible logo in both themes, light-mode loader */
+.loader__logo{filter:brightness(0) invert(1) drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+html[data-theme=light] .loader{background:#F3EFE6}
+html[data-theme=light] .loader__grid{background:linear-gradient(rgba(22,21,15,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(22,21,15,.06) 1px,transparent 1px) 0 0/40px 40px}
+html[data-theme=light] .loader__pct{color:#16150F}
+html[data-theme=light] .loader__line{color:rgba(22,21,15,.55)}
+html[data-theme=light] .loader__logo{filter:brightness(0)}
+html[data-theme=light] .loader.hit::after{background:#16150F}
+
+/* reviews: less air before the next section */
+.rv.sec{padding-bottom:clamp(40px,5vw,72px)}
+.rv + .more.sec{padding-top:clamp(40px,5vw,72px)}
