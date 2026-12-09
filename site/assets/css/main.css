@@ -2055,3 +2055,19 @@ body:has(.play--page) .chatbubble{display:none!important}
   .play--page .play__screen .actions .btn{flex:1;padding-inline:12px;min-height:46px;font-size:.88rem}
   .play--page .play__rules{gap:8px}
 }
+
+/* footer weekly deals: never wider than the footer; list rows on phones */
+.fw{max-width:100%;overflow:hidden}
+.fw__days{grid-template-columns:repeat(7,minmax(0,1fr))}
+.fw__d{min-width:0}
+.fw__d b,.fw__d small{overflow-wrap:break-word;hyphens:auto}
+@media (max-width:1180px){.fw__days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){
+  .fw{padding:12px;border-radius:18px}
+  .fw__top{margin-bottom:10px}
+  .fw__days{grid-template-columns:1fr;gap:6px}
+  .fw__d{grid-template-columns:44px minmax(0,1fr);column-gap:12px;row-gap:3px;align-items:baseline;padding:11px 14px;border-radius:12px}
+  .fw__d span{grid-row:1 / span 2}
+  .fw__d b{font-size:.92rem}
+  .fw__d small{grid-column:2}
+}
