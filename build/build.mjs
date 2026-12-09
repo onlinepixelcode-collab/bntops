@@ -616,45 +616,121 @@ const pages = [
       ['Indemnity form', '<p>The full indemnity text will be published here once B&T OPS supplies it. Until then, ask the team at the venue or email us for a copy before your visit.</p>'],
     ]) },
 ];
+// mute + pause buttons shared by every browser game
+const ctl = p => `<div class="play__ctls"><button class="play__ctl" type="button" data-${p}-pause aria-label="Pause"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button class="play__ctl" type="button" data-${p}-mute aria-pressed="false" aria-label="Turn sound off"><svg class="on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><svg class="off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button></div>`;
+
 // ---------------- Quick Draw (own page) ----------------
+// ---------------- Arcade: more browser games (own pages under play/) ----------------
+const arcade = [
+  { id: 'quickdraw', slug: '', name: 'Quick Draw', kind: 'Reflex range', blurb: 'Thirty seconds, ten rounds a mag. Targets, steel plates and friendlies.', icon: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 1.5v4.5M12 18v4.5M1.5 12H6M18 12h4.5"/>' },
+  { id: 'clear', slug: 'clear-the-room', name: 'Clear the Room', kind: 'Room clearing', op: 'cqb', opName: 'CQB',
+    blurb: 'Doors open one at a time. Hostile or hostage? Decide fast.', icon: '<path d="M3 3h18v18H3z"/><path d="M3 9h3M18 9h3M9 3v3M9 18v3"/><path d="M6 9a3 3 0 013-3"/><circle cx="12" cy="13" r="2.5"/>',
+    lead: 'Doors swing open one at a time. Shoot the hostiles, spare the hostages, and clear three rooms before your streak runs cold.',
+    rules: ['Ring target in a doorway: shoot it before the door shuts.', 'Hostage: hold fire. Three hostage hits ends the run.', 'Clean hits in a row raise your streak multiplier.'] },
+  { id: 'splat', slug: 'paint-splat-tactics', name: 'Paint Splat Tactics', kind: 'Turn-based', op: 'paintball', opName: 'paintball',
+    blurb: 'Move your squad of three between cover and outlast the other team.', icon: '<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/><circle cx="6" cy="18" r="1.6" fill="currentColor"/><circle cx="18" cy="6" r="1.6"/>',
+    lead: 'Paintball, one move at a time. Move your squad of three between cover, line up your shots and still have more players standing after ten rounds.',
+    rules: ['Tap a player, then a tile to move up to 3 squares.', 'Then tap an enemy to fire. Cover lowers the hit chance.', 'Most players left after 10 rounds wins.'] },
+  { id: 'glow', slug: 'glow-night', name: 'Glow Night', kind: 'In the dark', op: 'haunted-house', opName: 'Haunted House',
+    blurb: 'Targets glow for a moment, then vanish. Find them with your torch.', icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+    lead: 'The lights are out. Targets glow for a moment, then fade into the dark. Sweep your torch to find them before they are gone.',
+    rules: ['Hit a target while it glows for the most points.', 'Faded targets show up in your torch beam.', 'Leave the glow sticks alone.'] },
+  { id: 'ctf', slug: 'capture-the-flag', name: 'Capture the Flag', kind: 'Strategy', op: 'laser-tag', opName: 'Laser Tag',
+    blurb: 'Place five players, pick their roles, watch the round play out.', icon: '<path d="M5 21V3M5 4h12l-3 4 3 4H5"/>',
+    lead: 'A planning game, not a reflex test. Place your five players, give each a role, then watch the round play out. Best of three takes it.',
+    rules: ['Place 5 players on your half and tap to change roles.', 'Runners grab the flag, guards hold, flankers support.', 'Bring their flag home to score. Best of three.'] },
+];
+const arcNav = (root, current) => `<nav class="arcnav" aria-label="Choose a game"><p class="arcnav__lbl">Choose a game</p><ul class="arcnav__list">${arcade.map(a => `<li><a class="arcnav__item" href="${root}play/${a.slug ? a.slug + '/' : ''}" data-arc-best="${a.id}"${a.id === current ? ' aria-current="page"' : ''}><span class="arcnav__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a.icon}</svg></span><span class="arcnav__txt"><b>${a.name}</b><small>${a.kind}<i></i></small></span></a></li>`).join('')}</ul></nav>`;
+const arcadeStrip = (root, current) => `<section class="sec wrap arcade-more">
+  <header class="sec-head"><p class="label">B&amp;T OPS arcade</p><h2 class="display display--lg">More games<br>to play.</h2></header>
+  <div class="arcade-more__grid">${arcade.filter(a => a.id !== current).map((a, i) => `<a class="arcade-card reveal" href="${root}play/${a.slug ? a.slug + '/' : ''}"><span class="arcade-card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a.icon}</svg></span><span class="label">${pad(i + 1)} · ${a.kind}</span><h3 class="display display--md">${a.name}</h3><p>${a.blurb}</p><span class="arcade-card__go">Play ${icon.arrow}</span></a>`).join('')}</div>
+</section>`;
+function arcadePage(a) {
+  const root = '../../', g = games.find(x => x.id === a.op);
+  const body = `<section class="play play--page sec" id="play">
+  <div class="wrap">
+    <header class="play__head"><p class="label">${a.kind} · B&amp;T OPS arcade</p><h1 class="display display--xl">${a.name}</h1>
+      <p class="lead">${a.lead}</p></header>
+    ${arcNav(root, a.id)}
+    <div class="play__box" data-arcade="${a.id}">
+      <div class="play__hud" data-a-hud aria-hidden="true"></div>
+      <div class="play__stage" data-a-stage>
+        <canvas tabindex="-1" aria-label="${a.name} game area"></canvas>
+        <div class="play__screen" data-a-start>
+          <p class="label">${a.kind}</p>
+          <p class="play__title">${a.name}</p>
+          <ul class="play__rules play__rules--list">${a.rules.map(r => `<li>${r}</li>`).join('')}</ul>
+          <button class="btn btn--accent" data-a-go>Start</button>
+        </div>
+        <div class="play__screen" data-a-end hidden>
+          <p class="label" data-a-rank></p>
+          <p class="play__score" data-a-final>0</p>
+          <p class="play__newbest" data-a-newbest hidden>New personal best</p>
+          <p class="play__next" data-a-next></p>
+          <ul class="play__stats" data-a-stats></ul>
+          <div class="actions"><button class="btn btn--accent" data-a-go data-a-again>Play again</button><a class="btn btn--line" data-a-share target="_blank" rel="noopener">${icon.wa} Challenge a mate</a>${g ? `<button class="btn btn--line" data-deploy data-deploy-op="${g.id}">Book ${a.opName}</button>` : ''}</div>
+        </div>
+      </div>
+      <p class="sr" aria-live="polite" data-a-live></p>
+    </div>
+  </div>
+</section>`;
+  const real = g ? `<section class="sec wrap realthing realthing--one">
+  <header class="sec-head"><p class="label">Now do it for real</p><h2 class="display display--lg">${esc(g.name)} at ${esc(baseNames(g.bases))}.</h2></header>
+  <article class="realthing__card reveal"><p class="label">${esc(g.long || g.kind)}</p><p>${esc(g.blurb || g.pitch || '')}</p><p class="realthing__price">${fromPrice(g)}</p><button class="btn btn--accent btn--sm" data-deploy data-deploy-op="${g.id}">Book ${esc(g.name)}</button></article>
+</section>` : '';
+  return page({
+    root, path: `play/${a.slug}/`, bodyClass: 'gamepage',
+    title: `${a.name}: free browser game | B&T OPS`,
+    desc: `${a.name}, a free browser game from B&T OPS. ${a.blurb}`,
+    body: body + arcadeStrip(root, a.id) + real, scripts: ['arcnav.js', `g-${a.id}.js`],
+  });
+}
+
 function gamePage() {
   const root = '../';
   const play = `<section class="play play--page sec" id="play">
   <div class="wrap">
     <header class="play__head"><p class="label">Quick Draw · warm-up</p><h1 class="display display--xl">How fast<br>are you?</h1>
-      <p class="lead">Thirty seconds. Hit the targets before they drop, hit the centre for more points, and leave the friendlies alone. Then try the real thing on the Trigger Happy range at Clearwater: ${esc(games.find(x => x.id === 'trigger-happy').price[0][0])} for ${games.find(x => x.id === 'trigger-happy').price[0][1]}.</p></header>
+      <p class="lead">Thirty seconds and a 10-round magazine. Hit the targets before they drop, go for the centre and the steel plates, and leave the friendlies alone. Then try the real thing on the Trigger Happy range at Clearwater: ${esc(games.find(x => x.id === 'trigger-happy').price[0][0])} for ${games.find(x => x.id === 'trigger-happy').price[0][1]}.</p></header>
+    ${arcNav(root, 'quickdraw')}
     <div class="play__box" data-game>
       <div class="play__hud" aria-hidden="true"><div><span>Score</span><b data-g-score>0</b></div><div><span>Time</span><b data-g-time>30.0</b></div><div><span>Combo</span><b data-g-combo>×1</b></div><div><span>Best</span><b data-g-best>0</b></div></div>
       <div class="play__stage">
         <canvas tabindex="-1" aria-label="Quick Draw game area"></canvas>
+        ${ctl('g')}
+        <button class="play__reload" type="button" data-g-reload aria-label="Reload"><b data-g-ammo>10</b><span>/10</span><em>Reload</em></button>
         <div class="play__screen" data-g-start>
-          <p class="label">Fig. 02 · Reflex test</p>
+          <p class="label">Fig. 02 · Reflex range</p>
           <p class="play__title">Quick Draw</p>
-          <ul class="play__rules"><li><i class="play__ico play__ico--t"></i>Target: tap it. Centre scores most.</li><li><i class="play__ico play__ico--f"></i>Friendly: don't shoot, −150.</li><li><i class="play__ico play__ico--c"></i>Five hits in a row raises your combo.</li></ul>
+          <ul class="play__rules"><li><i class="play__ico play__ico--t"></i>Target: hit it. Centre scores most.</li><li><i class="play__ico play__ico--p"></i>Steel plate: small, 200 points.</li><li><i class="play__ico play__ico--f"></i>Friendly: don't shoot, −150.</li><li><i class="play__ico play__ico--r"></i><span>10 shots, then hit Reload<span class="play__kb"> (or R, or right-click)</span>.</span></li></ul>
+          <fieldset class="play__diff"><legend class="sr">Difficulty</legend>${['easy', 'normal', 'hard'].map(d => `<label><input type="radio" name="qd-diff" value="${d}"${d === 'normal' ? ' checked' : ''}><span>${d[0].toUpperCase() + d.slice(1)}</span></label>`).join('')}</fieldset>
           <button class="btn btn--accent" data-g-go>Start round</button>
+        </div>
+        <div class="play__screen" data-g-pausescr hidden>
+          <p class="label">Round paused</p>
+          <p class="play__title">Paused</p>
+          <div class="actions"><button class="btn btn--accent" data-g-resume>Resume</button><button class="btn btn--line" data-g-quit>End round</button></div>
         </div>
         <div class="play__screen" data-g-end hidden>
           <p class="label" data-g-rank>Recruit</p>
           <p class="play__score" data-g-final>0</p>
           <p class="play__newbest" data-g-newbest hidden>New personal best</p>
+          <p class="play__next" data-g-next></p>
           <ul class="play__stats" data-g-stats></ul>
-          <div class="actions"><button class="btn btn--accent" data-g-go data-g-again>Play again</button><button class="btn btn--line" data-deploy data-deploy-op="trigger-happy">Book Trigger Happy</button></div>
+          <p class="play__hist" data-g-hist></p>
+          <div class="actions"><button class="btn btn--accent" data-g-go data-g-again>Play again</button><a class="btn btn--line" data-g-share target="_blank" rel="noopener">${icon.wa} Challenge a mate</a><button class="btn btn--line" data-deploy data-deploy-op="trigger-happy">Book Trigger Happy</button></div>
         </div>
       </div>
       <p class="sr" aria-live="polite" data-g-live></p>
     </div>
   </div>
 </section>`;
-  const real = ['trigger-happy', 'cqb', 'paintball'].map(id => games.find(g => g.id === id)).filter(Boolean);
-  const after = `<section class="sec wrap realthing">
-  <header class="sec-head"><p class="label">Now do it for real</p><h2 class="display display--lg">Swap the mouse for a marker.</h2></header>
-  <div class="realthing__grid">${real.map(g => `<article class="realthing__card reveal"><p class="label">${esc(baseNames(g.bases))}</p><h3 class="display display--md">${esc(g.name)}</h3><p>${esc(g.blurb || g.pitch || '')}</p><p class="realthing__price">${fromPrice(g)}</p><button class="btn btn--accent btn--sm" data-deploy data-deploy-op="${g.id}">Book ${esc(g.name)}</button></article>`).join('')}</div>
-</section>`;
   return page({
     root, path: 'play/', bodyClass: 'gamepage',
     title: 'Quick Draw: online reflex game | B&T OPS',
     desc: 'A 30-second reflex game from B&T OPS. Hit the targets, spare the friendlies and beat your best, then try the Trigger Happy range at Clearwater Mall.',
-    body: play + after, scripts: ['game.js'],
+    body: play + arcadeStrip(root, 'quickdraw'), scripts: ['arcnav.js', 'game.js'],
   });
 }
 
@@ -677,12 +753,13 @@ console.log('Building B&T OPS →', OUT);
 write('index.html', home());
 write('404.html', mia());
 write('play/index.html', gamePage());
+arcade.filter(a => a.slug).forEach(a => write(`play/${a.slug}/index.html`, arcadePage(a)));
 pages.forEach(pg => write(pg.slug + '/index.html', inner(pg)));
 games.forEach((g, i) => write(`activities/${g.id}/index.html`, activityPage(g, i)));
 write('book/index.html', bookPage());
 write('assets/js/data.js', clientData);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site.url}</loc></url><url><loc>${site.url}play/</loc></url>${pages.map(pg => `<url><loc>${site.url}${pg.slug}/</loc></url>`).join('')}${games.map(g => `<url><loc>${site.url}activities/${g.id}/</loc></url>`).join('')}<url><loc>${site.url}book/</loc></url></urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site.url}</loc></url><url><loc>${site.url}play/</loc></url>${arcade.filter(a => a.slug).map(a => `<url><loc>${site.url}play/${a.slug}/</loc></url>`).join('')}${pages.map(pg => `<url><loc>${site.url}${pg.slug}/</loc></url>`).join('')}${games.map(g => `<url><loc>${site.url}activities/${g.id}/</loc></url>`).join('')}<url><loc>${site.url}book/</loc></url></urlset>\n`);
 write('.htaccess', `ErrorDocument 404 ${site.base}404.html
 <IfModule mod_alias.c>
 Redirect 301 ${site.base}price-list/ ${site.base}loadouts/
