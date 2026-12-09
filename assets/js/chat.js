@@ -60,7 +60,7 @@
   }
   const bClose = $('[data-bubble-close]'); bClose && bClose.addEventListener('click', () => bubble.hidden = true);
   let seen = false; try { seen = !!sessionStorage.getItem('bnt-chat-seen'); } catch (e) { }
-  if (!seen && bubble) setTimeout(() => { if (chat.hidden && !document.body.classList.contains('menu-open')) { bubble.hidden = false; App.sound && App.sound('ping'); } }, 6000);
+  if (!seen && bubble) setTimeout(() => { if (chat.hidden && !document.body.classList.contains('menu-open') && !document.querySelector('[data-game]')) { bubble.hidden = false; App.sound && App.sound('ping'); } }, 6000);
 
   function say(html, who = 'bot') {
     const m = document.createElement('div'); m.className = 'msg msg--' + who;

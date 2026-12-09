@@ -2036,3 +2036,22 @@ html[data-theme=light] .loader.hit::after{background:#16150F}
 /* reviews: less air before the next section */
 .rv.sec{padding-bottom:clamp(40px,5vw,72px)}
 .rv + .more.sec{padding-top:clamp(40px,5vw,72px)}
+
+/* Quick Draw on phones: keep the game clear of the bottom bar, hide overlays while playing */
+@media (max-width:900px){
+  .play--page .play__stage{height:calc(100svh - 372px - env(safe-area-inset-bottom,0px));min-height:300px}
+  .play--page{padding-bottom:110px!important}
+}
+body.is-playing .mbar,body.is-playing .chatbtn,body.is-playing .chatbubble{opacity:0;pointer-events:none;transition:opacity .2s}
+body:has(.play--page) .chatbubble{display:none!important}
+@media (max-width:900px){
+  .play--page .play__screen{gap:10px;padding:16px;overflow-y:auto;place-content:safe center}
+  .play--page .play__score{font-size:clamp(3.4rem,16vw,4.6rem)}
+  .play--page .play__newbest{padding:6px 10px;font-size:.7rem}
+  .play--page .play__stats{margin:2px 0 4px}
+  .play--page .play__stats li{padding:8px 14px;gap:4px}
+  .play--page .play__stats b{font-size:1.2rem}
+  .play--page .play__screen .actions{flex-direction:row;gap:8px}
+  .play--page .play__screen .actions .btn{flex:1;padding-inline:12px;min-height:46px;font-size:.88rem}
+  .play--page .play__rules{gap:8px}
+}

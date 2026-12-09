@@ -11,8 +11,8 @@
   const store = { get() { try { return +localStorage.getItem(BEST_KEY) || 0; } catch (e) { return 0; } }, set(v) { try { localStorage.setItem(BEST_KEY, v); } catch (e) { } } };
 
   let W = 0, H = 0, dpr = 1, accent = '#F28C28';
-  let BONE = '#EFECE5', BG = BG, FGRGB = '239,236,229';
-  const syncCols = () => { const light = document.documentElement.dataset.theme === 'light'; BONE = light ? '#16150F' : '#EFECE5'; BG = light ? '#F5F2EC' : BG; FGRGB = light ? '22,21,15' : '239,236,229'; };
+  let BONE = '#EFECE5', BG = '#0F100E', FGRGB = '239,236,229';
+  const syncCols = () => { const light = document.documentElement.dataset.theme === 'light'; BONE = light ? '#16150F' : '#EFECE5'; const bg = getComputedStyle(box).backgroundColor; BG = bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg) ? bg : (light ? '#F5F2EC' : '#0F100E'); FGRGB = light ? '22,21,15' : '239,236,229'; };
   const readAccent = () => { accent = getComputedStyle(html).getPropertyValue('--accent').trim() || accent; };
   new MutationObserver(readAccent).observe(html, { attributes: true, attributeFilter: ['data-accent'] });
   readAccent();
